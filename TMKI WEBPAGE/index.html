@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMKI Machine Parts (P) Ltd. — A Joint Venture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --red:#c0392b;
+      --red-soft:#ff6759;
+      --dark:#151515;
+      --black:#0d0d0d;
+      --white:#ffffff;
+      --gray-100:#f8f8f8;
+      --gray-200:#e9e9e9;
+      --gray-400:#999;
+      --gray-600:#666;
+      --gray-800:#2b2b2b;
+      --max:1220px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:"Inter",sans-serif;background:#fff;color:var(--dark);overflow-x:hidden;}
+    img,video{max-width:100%;}
+
+    /* NAVBAR */
+    #navbar{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      height:100px;padding:0 2vw;
+      display:flex;align-items:center;justify-content:space-between;
+      background:#fff;border-bottom:3px solid var(--red);
+      box-shadow:0 2px 14px rgba(0,0,0,.08);
+    }
+    .nav-logo img{height:55px;width:auto;display:block;object-fit:contain;}
+    .nav-right{display:flex;align-items:center;gap:.5rem;}
+    .nav-tagline-block{display:flex;flex-direction:column;justify-content:center;padding-right:1.4rem;margin-right:.3rem;border-right:1px solid var(--gray-200);}
+    .ntb-top{font-family:"Oswald",sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);}
+    .ntb-bottom{font-size:.58rem;color:var(--gray-400);letter-spacing:.1em;text-transform:uppercase;}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links a{display:block;padding:0 1rem;line-height:70px;font-weight:600;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);text-decoration:none;position:relative;}
+    .nav-links a::after{content:"";position:absolute;left:1rem;right:1rem;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.25s;}
+    .nav-links a:hover{color:var(--red);}
+    .nav-links a:hover::after{transform:scaleX(1);}
+    .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+    .nav-hamburger span{width:25px;height:2px;background:var(--dark);display:block;}
+    .mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:#fff;z-index:999;border-bottom:3px solid var(--red);box-shadow:0 12px 28px rgba(0,0,0,.12);padding:1rem 5vw;}
+    .mobile-menu a{display:block;padding:.9rem 0;color:var(--gray-800);font-weight:700;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gray-200);letter-spacing:.08em;}
+    .mobile-menu.open{display:block;}
+
+    /* HERO */
+    #home{
+      position:relative;min-height:100svh;padding-top:70px;overflow:hidden;background:#0d0d0d;
+    }
+    .hero-video-wrap{position:absolute;inset:70px 0 0 0;z-index:0;overflow:hidden;background:#111;}
+    .hero-video-wrap video{width:100%;height:100%;display:block;object-fit:cover;object-position:center center;filter:brightness(1.12) contrast(1.08) saturate(1.1);}
+    #home::after{
+      content:"";position:absolute;inset:70px 0 0 0;z-index:1;pointer-events:none;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.46) 42%,rgba(0,0,0,.20) 70%,rgba(0,0,0,.42) 100%),
+        radial-gradient(circle at 18% 42%,rgba(192,57,43,.18),transparent 35%),
+        linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45));
+    }
+    .hero-inner{
+      position:relative;z-index:2;min-height:calc(100svh - 70px);
+      width:min(90vw,var(--max));margin:0 auto;
+      display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,380px);
+      gap:clamp(30px,5vw,64px);align-items:center;padding:clamp(58px,8vw,105px) 0 clamp(54px,7vw,88px);
+    }
+    .hero-left{max-width:620px;}
+    .hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:1.4rem;font-size:.72rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:#ffb4aa;text-shadow:0 2px 18px rgba(0,0,0,.55);}
+    .hero-eyebrow::before{content:"";width:32px;height:2px;background:#ffb4aa;}
+    .hero-h1{font-family:"Playfair Display",serif;font-size:clamp(2.9rem,6vw,5.2rem);font-weight:900;line-height:1.02;color:#fff;letter-spacing:-.03em;text-shadow:0 12px 42px rgba(0,0,0,.65);margin-bottom:1.4rem;}
+    .hero-h1 em{font-style:italic;color:var(--red-soft);}
+    .hero-desc{max-width:570px;font-size:1rem;line-height:1.9;color:rgba(255,255,255,.88);text-shadow:0 4px 22px rgba(0,0,0,.55);}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.55rem;}
+    .pill{padding:7px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.92);backdrop-filter:blur(10px);font-size:.72rem;font-weight:500;display:flex;align-items:center;gap:7px;box-shadow:0 10px 28px rgba(0,0,0,.18);}
+    .pill-dot{width:8px;height:8px;border-radius:50%;background:var(--red-soft);box-shadow:0 0 0 4px rgba(255,103,89,.18);}
+
+    /* Compact JV panel */
+    .hero-right{
+      justify-self:end;width:min(100%,380px);display:grid;gap:8px;padding:12px;
+      border:1px solid rgba(255,255,255,.18);border-left:3px solid var(--red);border-radius:18px;
+      background:linear-gradient(145deg,rgba(18,18,18,.78),rgba(18,18,18,.48));
+      box-shadow:0 28px 80px rgba(0,0,0,.38);backdrop-filter:blur(18px);
+    }
+    .hero-jv-sidebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);}
+    .hjs-label{font-size:.50rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.58);}
+    .hjs-partners{display:flex;align-items:center;gap:8px;}
+    .hjs-partner{display:flex;flex-direction:column;align-items:center;gap:3px;}
+    .hjs-flag{width:28px;height:18px;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+    .hjs-name{font-size:.48rem;font-weight:800;color:rgba(255,255,255,.86);letter-spacing:.06em;text-transform:uppercase;}
+    .hjs-sep{font-weight:800;color:rgba(255,255,255,.86);}
+    .partner-list{display:grid;gap:7px;}
+    .info-card{position:relative;padding:10px 12px 10px 15px;border-radius:11px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,255,255,.82));border:1px solid rgba(255,255,255,.60);box-shadow:0 8px 24px rgba(0,0,0,.14);}
+    .info-card::before{content:"";position:absolute;top:10px;bottom:10px;left:0;width:3px;border-radius:0 999px 999px 0;background:var(--red);}
+    .info-label{font-size:.48rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(0,0,0,.42);margin-bottom:4px;}
+    .info-title{font-size:.80rem;font-weight:800;color:#151515;line-height:1.25;}
+    .info-sub{font-size:.64rem;line-height:1.35;color:rgba(0,0,0,.62);margin-top:2px;}
+
+    /* STATS */
+    .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--red);}
+    .stat-cell{padding:2rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,.15);}
+    .stat-cell:last-child{border-right:0;}
+    .stat-n{font-family:"Oswald",sans-serif;font-size:2.4rem;font-weight:800;color:#fff;line-height:1;}
+    .stat-n span{font-size:1.35rem;}
+    .stat-l{margin-top:6px;font-size:.65rem;font-weight:600;color:rgba(255,255,255,.70);letter-spacing:.15em;text-transform:uppercase;}
+
+    /* COMMON */
+    section{padding:6rem 5vw;}
+    #about{padding-top:5rem;padding-bottom:4.5rem;}
+    .sec-wrap{width:min(90vw,var(--max));margin:0 auto;}
+    .sec-eyebrow{display:flex;align-items:center;gap:10px;font-size:.65rem;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;}
+    .sec-eyebrow::before{content:"";width:28px;height:2px;background:var(--red);}
+    .sec-title{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.15;font-weight:700;color:var(--dark);}
+    .sec-title em{font-style:italic;color:var(--red);}
+    .sec-divider{width:50px;height:3px;background:var(--red);margin:1.2rem 0 0;}
+
+    /* ABOUT */
+    #about{background:#fff;border-top:1px solid var(--gray-200);}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2.1rem;align-items:start;}
+    .about-text p{font-size:.95rem;line-height:1.9;color:var(--gray-600);margin-bottom:1.1rem;}
+    .about-text strong{color:var(--dark);}
+    .cert-list{display:grid;gap:10px;margin-top:1.45rem;}
+    .iso-card{border-left:4px solid var(--red);background:var(--gray-100);padding:1.05rem 1.25rem;display:flex;gap:1rem;align-items:flex-start;min-height:82px;}
+    .iso-icon{font-size:1.55rem;line-height:1;}
+    .iso-text h4{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:.3rem;}
+    .iso-text p{font-size:.76rem;color:var(--gray-400);margin:0;line-height:1.55;}
+    .about-media{margin-top:-4.2rem;}
+    .about-image-card{background:var(--gray-100);border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.08);}
+    .about-image-card img{width:100%;height:auto;display:block;aspect-ratio:auto;object-fit:contain;object-position:center center;background:var(--gray-100);}
+    .about-image-caption{padding:24px;background:#fff;border-top:1px solid var(--gray-200);}
+    .about-image-caption h4{font-family:"Playfair Display",serif;font-size:1.2rem;font-weight:700;color:var(--dark);margin-bottom:10px;}
+    .about-image-caption p{font-size:.88rem;line-height:1.8;color:var(--gray-600);}
+    .about-highlight{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+    .highlight-pill{padding:5px 12px;background:var(--gray-100);border:1px solid var(--gray-200);color:var(--gray-600);font-size:.72rem;font-weight:600;}
+
+    /* PARTNERS */
+    #partners{background:var(--gray-100);border-top:1px solid var(--gray-200);}
+    .partners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gray-200);margin-top:3rem;}
+    .partner-card{background:#fff;padding:2.8rem 2.2rem;position:relative;transition:.25s;}
+    .partner-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08);z-index:1;}
+    .pc-stripe{position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);}
+    .pc-icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-family:"Oswald",sans-serif;font-size:1.4rem;font-weight:700;color:#fff;background:var(--red);margin-bottom:1.4rem;}
+    .pc-flag-row{display:flex;align-items:center;gap:8px;margin-bottom:.7rem;}
+    .pc-country{font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-400);}
+    .pc-name{font-family:"Playfair Display",serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:1rem;}
+    .pc-name a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:.2s;}
+    .pc-name a:hover{color:var(--red);border-bottom-color:var(--red);}
+    .pc-desc{font-size:.84rem;line-height:1.85;color:var(--gray-600);}
+
+
+
+    /* PRODUCTS */
+    #products{background:#fff;border-top:1px solid var(--gray-200);overflow:hidden;}
+    .products-intro{max-width:760px;margin-top:1.3rem;font-size:.92rem;line-height:1.8;color:var(--gray-600);}
+    .product-showcase{margin-top:3rem;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:stretch;}
+    .product-slider-wrap{overflow:hidden;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);background:var(--gray-100);mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent);}
+    .product-track{display:flex;width:max-content;animation:productScroll 34s linear infinite;}
+    .product-track:hover{animation-play-state:paused;}
+    @keyframes productScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    .product-item{width:260px;flex:0 0 260px;margin:0;border-right:1px solid var(--gray-200);background:#fff;cursor:pointer;transition:background .25s,transform .25s;}
+    .product-item:hover{background:#fff5f4;transform:translateY(-2px);}
+    .product-item.active{background:#fff5f4;}
+    .product-img{height:168px;display:flex;align-items:center;justify-content:center;padding:12px;background:#fff;}
+    .product-img img{width:100%;height:100%;object-fit:contain;display:block;}
+    .product-item-title{padding:12px 14px;font-family:"Oswald",sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-800);border-top:1px solid var(--gray-200);}
+    .product-detail-card{position:relative;background:var(--gray-100);border:1px solid var(--gray-200);border-left:4px solid var(--red);padding:1.7rem 1.8rem;box-shadow:0 12px 36px rgba(0,0,0,.08);display:flex;flex-direction:column;justify-content:center;min-height:250px;}
+    .product-detail-label{font-size:.58rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-400);margin-bottom:.7rem;}
+    .product-detail-card h3{font-family:"Playfair Display",serif;font-size:1.45rem;line-height:1.2;font-weight:700;color:var(--dark);margin-bottom:.8rem;}
+    .product-detail-card p{font-size:.9rem;line-height:1.8;color:var(--gray-600);margin:0;}
+    .product-detail-card .product-note{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-200);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);}
+
+    /* CUSTOMERS */
+    #customers{background:#fff;border-top:1px solid var(--gray-200);overflow:hidden;}
+    .cust-title{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--dark);margin-top:.5rem;}
+    .customer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:3rem;}
+    .customer-card{position:relative;display:flex;gap:1.2rem;align-items:flex-start;background:var(--gray-100);border:1px solid var(--gray-200);border-left:4px solid var(--red);padding:1.5rem 1.6rem;transition:box-shadow .25s,transform .25s;}
+    .customer-card:hover{box-shadow:0 10px 32px rgba(0,0,0,.08);transform:translateY(-2px);}
+    .customer-badge{width:54px;height:54px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;border:1px solid var(--gray-200);font-family:"Oswald",sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:.05em;color:var(--red);}
+    .customer-text h4{font-family:"Playfair Display",serif;font-size:1.2rem;font-weight:700;color:var(--dark);margin-bottom:.45rem;}
+    .customer-text p{font-size:.86rem;line-height:1.8;color:var(--gray-600);margin:0;}
+    .customer-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .customer-pill{padding:5px 11px;background:#fff;border:1px solid var(--gray-200);font-size:.68rem;font-weight:700;color:var(--gray-600);}
+    .cust-skf-note{display:flex;align-items:center;gap:1rem;background:var(--gray-100);border:1px solid var(--gray-200);border-left:4px solid var(--red);padding:1.2rem 1.6rem;max-width:760px;margin-top:2rem;}
+    .note-star{font-size:1.4rem;color:var(--red);}
+    .note-text{font-size:.88rem;line-height:1.6;color:var(--gray-600);}
+    .note-text strong{color:var(--red);}
+
+    /* FOOTER */
+    footer#contact{background:#171717;border-top:3px solid var(--red);overflow:hidden;}
+    .footer-top,.footer-info,.footer-bottom{width:min(90vw,var(--max));max-width:var(--max);margin:0 auto;}
+    .footer-top{min-height:98px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(255,255,255,.08);}
+    .ft-logo img{height:48px;width:auto;display:block;object-fit:contain;}
+    .ft-tagline{max-width:520px;text-align:right;font-size:.7rem;font-weight:700;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;color:rgba(255,255,255,.36);}
+    .footer-info{display:grid;grid-template-columns:1.25fr .9fr 1.05fr 1.05fr 1fr;border-bottom:1px solid rgba(255,255,255,.08);}
+    .fi-cell{min-height:132px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-right:1px solid rgba(255,255,255,.08);}
+    .fi-cell:first-child{padding-left:0;}
+    .fi-cell:last-child{border-right:0;padding-right:0;}
+    .fi-icon{font-size:1.5rem;color:var(--red);margin-bottom:8px;}
+    .fi-label{font-size:.80rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:6px;}
+    .fi-val,.fi-val a{font-size:.80rem;line-height:1.45;color:rgba(255,255,255,.80);text-decoration:none;}
+    .fi-val a:hover{color:var(--red-soft);}
+    .fi-map{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:4px 8px;border:1px solid rgba(192,57,43,.55);font-size:.48rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red-soft);text-decoration:none;}
+    .footer-bottom{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .fb-copy{font-size:.8rem;color:rgba(255,255,255,.25);letter-spacing:.04em;}
+    .fb-flags{display:flex;align-items:center;gap:5px;font-size:.80rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.30);}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+    @media(max-width:960px){
+      .nav-links,.nav-tagline-block{display:none;}
+      .nav-hamburger{display:flex;}
+      .hero-inner{grid-template-columns:1fr;min-height:auto;padding:4rem 0;}
+      .hero-right{justify-self:start;max-width:420px;width:100%;}
+      .stats-bar{grid-template-columns:repeat(2,1fr);}
+      .about-grid,.partners-grid,.customer-grid{grid-template-columns:1fr;gap:3rem;}
+      .product-showcase{grid-template-columns:1fr;gap:20px;}
+      .product-detail-card{min-height:auto;}
+      .about-media{margin-top:0;}
+      .footer-info{grid-template-columns:1fr 1fr;}
+      .fi-cell,.fi-cell:first-child,.fi-cell:last-child{padding:22px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);}
+      section{padding:4rem 5vw;}
+    }
+    @media(max-width:600px){
+      .hero-h1{font-size:clamp(2.4rem,13vw,4rem);}
+      .stats-bar{grid-template-columns:1fr;}
+      .footer-top,.footer-bottom{flex-direction:column;text-align:center;padding:22px 0;}
+      .product-item{width:220px;flex-basis:220px;}
+      .product-img{height:145px;}
+      .ft-tagline{text-align:center;}
+      .footer-info{grid-template-columns:1fr;}
+      .fi-cell{align-items:center;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-logo"><img src="./TMKI Logo (002).jpg" alt="TMKI Machine Parts Logo"></div>
+    <div class="nav-right">
+      <div class="nav-tagline-block">
+      
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#customers">Customers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#partners" onclick="closeMenu()">Partners</a>
+    <a href="#products" onclick="closeMenu()">Products</a>
+    <a href="#customers" onclick="closeMenu()">Customers</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+
+  <main>
+    <section id="home">
+      <div class="hero-video-wrap">
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="./this_is_the_cages_our_company.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-eyebrow">Est. 2012 · Jaipur, India</div>
+          <h1 class="hero-h1">World-Class<br><em>Plastic Bearing</em><br>Parts</h1>
+          <p class="hero-desc">A Joint Venture of Manu Yantralaya, TOHO Industrial Co. Ltd., and KOHMEI Co. Ltd. — manufacturing precision bearing components with Japanese technology and Indian excellence.</p>
+          <div class="hero-pills">
+            <div class="pill"><span class="pill-dot"></span>Sitapura, Jaipur</div>
+            <div class="pill"><span class="pill-dot"></span>Zero Defect Policy</div>
+            <div class="pill"><span class="pill-dot"></span>INDIA X JAPAN</div>
+          </div>
+        </div>
+
+ 
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat-cell"><div class="stat-n">2012</div><div class="stat-l">Established</div></div>
+      <div class="stat-cell"><div class="stat-n">3</div><div class="stat-l">Joint Venture Partners</div></div>
+      <div class="stat-cell"><div class="stat-n">10<span>+</span></div><div class="stat-l">Global Customers</div></div>
+      <div class="stat-cell"><div class="stat-n">ISO</div><div class="stat-l">Certified Quality</div></div>
+    </div>
+
+    <section id="about">
+      <div class="sec-wrap">
+        <div class="sec-eyebrow reveal">About TMKI</div>
+        <h2 class="sec-title reveal rd1">Japanese Precision <br><em>Indian Excellence</em></br></h2>
+        <div class="sec-divider reveal rd2"></div>
+        <div class="about-grid">
+          <div class="about-text reveal rd1">
+            <p><strong>TMKI Machine Parts (P) Ltd.</strong> manufactures world-class plastic bearing components for global automotive and bearing industries.</p>
+            <p>The company combines Indian manufacturing capability with Japanese engineering knowledge through its joint venture partnership.</p>
+            <p>Supplying to major global bearing companies including <strong>SKF, FAG, NBC, NSK, NACHI, TATA, NRB</strong> and other reputed customers.</p>
+            <div class="cert-list">
+              <div class="iso-card">
+                <div class="iso-icon">🏅</div>
+                <div class="iso-text">
+                  <h4>TS / ISO 16949 : 2000 Certified</h4>
+                  <p>Internationally recognized quality management standard for automotive bearing parts suppliers.</p>
+                </div>
+              </div>
+              <div class="iso-card">
+                <div class="iso-icon">🌿</div>
+                <div class="iso-text">
+                  <h4>ISO 14001 Certified</h4>
+                  <p>Environmental management certification supporting responsible and sustainable manufacturing practices.</p>
+                </div>
+              </div>
+              <div class="iso-card">
+                <div class="iso-icon">⚡</div>
+                <div class="iso-text">
+                  <h4>ISO 50001 Certified</h4>
+                  <p>Energy management certification focused on efficient energy use and continual improvement.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-media reveal rd2">
+            <div class="about-image-card">
+              <img src="./assets/MD.jpg" alt="TMKI Leadership Team">
+              <div class="about-image-caption">
+                <h4>Leadership Driving Manufacturing Excellence</h4>
+                <p>TMKI combines Japanese engineering expertise with Indian manufacturing strength, delivering precision bearing components with consistent quality.</p>
+                <div class="about-highlight">
+                  <div class="highlight-pill">India 🇮🇳</div>
+                  <div class="highlight-pill">Japan 🇯🇵</div>
+                  <div class="highlight-pill">Since 2012</div>
+                  <div class="highlight-pill">Zero Defect Quality</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners">
+      <div class="sec-wrap">
+        <div class="sec-eyebrow reveal">Joint Venture</div>
+        <h2 class="sec-title reveal rd1">Our <em>Partners</em></h2>
+        <div class="sec-divider reveal rd2"></div>
+        <div class="partners-grid">
+          <div class="partner-card reveal rd1"><div class="pc-stripe"></div><div class="pc-icon">IN</div><div class="pc-flag-row"><span class="pc-country">India</span></div><div class="pc-name"><a href="https://www.manujaipur.com" target="_blank" rel="noopener">Manu Yantralaya (P) Ltd.</a></div><p class="pc-desc">Indian manufacturing strength and operational excellence from Jaipur, Rajasthan.</p></div>
+          <div class="partner-card reveal rd2"><div class="pc-stripe"></div><div class="pc-icon">JP</div><div class="pc-flag-row"><span class="pc-country">Japan</span></div><div class="pc-name">TOHO Industrial Co., Ltd.</div><p class="pc-desc">Japanese engineering support and precision technology for bearing component manufacturing.</p></div>
+          <div class="partner-card reveal rd3"><div class="pc-stripe"></div><div class="pc-icon">JP</div><div class="pc-flag-row"><span class="pc-country">Japan</span></div><div class="pc-name">KOHMEI Co., Ltd.</div><p class="pc-desc">International technical collaboration focused on quality, consistency, and reliability.</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="products">
+      <div class="sec-wrap">
+        <div class="sec-eyebrow reveal">Products</div>
+        <h2 class="sec-title reveal rd1">Precision <em>Bearing Components</em></h2>
+        <div class="sec-divider reveal rd2"></div>
+        <p class="products-intro reveal rd2">TMKI manufactures precision plastic bearing cages and related components designed for smooth rotation, accurate spacing, reduced friction, and long-term durability in bearing applications.</p>
+
+        <div class="product-showcase reveal rd3">
+          <div class="product-slider-wrap">
+            <div class="product-track" id="productTrack">
+              <div class="product-item active" onclick="selectProduct(0, this)">
+                <div class="product-img"><img src="./assets/006-5.webp" alt="Ball Bearing Cage"></div>
+                <div class="product-item-title">Ball Bearing Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(1, this)">
+                <div class="product-img"><img src="./assets/008-3.webp" alt="Taper and Water Pump Bearing Cage"></div>
+                <div class="product-item-title">Taper &amp; Water Pump Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(2, this)">
+                <div class="product-img"><img src="./assets/polyamide_cage_003.webp" alt="CRB Cage"></div>
+                <div class="product-item-title">CRB Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(3, this)">
+                <div class="product-img"><img src="./assets/polyamide_cage_004.webp" alt="CRB and Taper Cage"></div>
+                <div class="product-item-title">CRB &amp; Taper Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(4, this)">
+                <div class="product-img"><img src="./assets/007-6.webp" alt="Hub Cage"></div>
+                <div class="product-item-title">Hub Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(5, this)">
+                <div class="product-img"><img src="./assets/014-3.webp" alt="Hub Cap"></div>
+                <div class="product-item-title">Hub Cap</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(0, this)">
+                <div class="product-img"><img src="./assets/006-5.webp" alt="Ball Bearing Cage"></div>
+                <div class="product-item-title">Ball Bearing Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(1, this)">
+                <div class="product-img"><img src="./assets/008-3.webp" alt="Taper and Water Pump Bearing Cage"></div>
+                <div class="product-item-title">Taper &amp; Water Pump Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(2, this)">
+                <div class="product-img"><img src="./assets/polyamide_cage_003.webp" alt="CRB Cage"></div>
+                <div class="product-item-title">CRB Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(3, this)">
+                <div class="product-img"><img src="./assets/polyamide_cage_004.webp" alt="CRB and Taper Cage"></div>
+                <div class="product-item-title">CRB &amp; Taper Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(4, this)">
+                <div class="product-img"><img src="./assets/007-6.webp" alt="Hub Cage"></div>
+                <div class="product-item-title">Hub Cage</div>
+              </div>
+              <div class="product-item" onclick="selectProduct(5, this)">
+                <div class="product-img"><img src="./assets/014-3.webp" alt="Hub Cap"></div>
+                <div class="product-item-title">Hub Cap</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-detail-card" id="productDetail">
+            <div class="product-detail-label">Selected Product</div>
+            <h3>Ball Bearing Cage</h3>
+            <p>A Ball bearing Cage holds and separates the balls, ensuring smooth rotation and reducing friction.</p>
+            <div class="product-note">Click any product image to view details</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="customers">
+      <div class="sec-wrap">
+        <div class="sec-eyebrow reveal">Customers</div>
+        <h2 class="cust-title reveal rd1">Trusted by <em>Leading Bearing Companies</em></h2>
+        <div class="sec-divider reveal rd2"></div>
+        <div class="customer-grid">
+          <div class="customer-card reveal rd1">
+            <div class="customer-badge">NSK</div>
+            <div class="customer-text">
+              <h4>NSK</h4>
+              <p>NSK is a global bearing and precision motion technology company serving automotive and industrial applications. TMKI supports this quality-focused ecosystem through precision plastic bearing components manufactured with consistent process control.</p>
+              <div class="customer-meta">
+                <span class="customer-pill">Bearing Industry</span>
+                <span class="customer-pill">Automotive Applications</span>
+                <span class="customer-pill">Precision Components</span>
+              </div>
+            </div>
+          </div>
+          <div class="customer-card reveal rd2">
+            <div class="customer-badge">NACHI</div>
+            <div class="customer-text">
+              <h4>NACHI</h4>
+              <p>NACHI is a Japanese industrial group known for bearings, machinery, and engineering products. Association with NACHI reflects TMKI's capability to meet strict expectations for product reliability, quality, and timely delivery.</p>
+              <div class="customer-meta">
+                <span class="customer-pill">Japanese Engineering</span>
+                <span class="customer-pill">Quality Standards</span>
+                <span class="customer-pill">Reliable Supply</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cust-skf-note reveal rd3"><div class="note-star">★</div><div class="note-text"><strong>Customer Focus:</strong> TMKI works with reputed bearing industry customers by maintaining stable quality, disciplined manufacturing practices, and continuous improvement in delivery performance.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-top">
+      <div class="ft-logo"><img src="./TMKI Logo (002).jpg" alt="TMKI Machine Parts Logo"></div>
+      <div class="ft-tagline">TMKI Machine Parts (P) Ltd. &nbsp;·&nbsp; A Joint Venture of India &amp; Japan</div>
+    </div>
+    <div class="footer-info">
+      <div class="fi-cell"><div class="fi-icon">📍</div><div class="fi-label">Address</div><div class="fi-val">E-697, Sitapura Industrial Area,<br>Jaipur, Rajasthan 302022</div></div>
+      <div class="fi-cell"><div class="fi-icon">📞</div><div class="fi-label">Phone</div><div class="fi-val"><a href="tel:+911412771412">+91 141 277 1412</a></div></div>
+      <div class="fi-cell"><div class="fi-icon">✉</div><div class="fi-label">Email</div><div class="fi-val"><a href="mailto:info@tmki.co.in">info@tmki.co.in</a></div></div>
+      <div class="fi-cell"><div class="fi-icon">⏰</div><div class="fi-label">Working Hours</div><div class="fi-val">Mon – Sat<br>8:30 AM – 5:00 PM IST</div></div>
+      <div class="fi-cell"><div class="fi-icon">🗺</div><div class="fi-label">Location</div><div class="fi-val">Manu Yantralaya Unit 2,<br>Sitapura Industrial Area, Jaipur</div><a class="fi-map" href="https://www.google.com/maps/search/?api=1&query=Manu%20Yantralaya%20Unit%202%2C%20284%2C%20Sitapura%20Industrial%20Area%2C%20Sitapura%2C%20Jaipur%2C%20Khoosar%2C%20Rajasthan%20302022" target="_blank" rel="noopener">View on Google Maps ↗</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="fb-copy">© 2024 TMKI Machine Parts (P) Ltd. All Rights Reserved.</div>
+      <div class="fb-flags">
+        <svg width="20" height="13" viewBox="0 0 60 40"><rect width="60" height="13.3" fill="#FF9933"/><rect y="13.3" width="60" height="13.4" fill="#FFF"/><rect y="26.7" width="60" height="13.3" fill="#138808"/></svg>
+        India &amp;
+        <svg width="20" height="13" viewBox="0 0 60 40"><rect width="60" height="40" fill="#FFF"/><circle cx="30" cy="20" r="12" fill="#BC002D"/></svg>
+        Japan
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+
+
+    const productDetails = [
+      {
+        name: 'Ball Bearing Cage',
+        details: 'A Ball bearing Cage holds and separates the balls, ensuring smooth rotation and reducing friction.'
+      },
+      {
+        name: 'Taper and Water Pump Bearing Cage',
+        details: 'A Taper and water pump bearing cage holds bearing in place, ensuring smooth operation and durability.'
+      },
+      {
+        name: 'CRB Cage',
+        details: 'A CRB (Cylindrical Roller Bearing) Cage holds the roller, maintaining proper spacing for smooth rotation.'
+      },
+      {
+        name: 'CRB & Taper Cage',
+        details: 'A CRB and Taper cage holds cylindrical rollers and tapered bearings, ensuring proper alignment and reducing friction.'
+      },
+      {
+        name: 'Hub Cage',
+        details: 'A Hub cage supports and positions the bearings within a wheel hub, ensuring smooth rotation and stability.'
+      },
+      {
+        name: 'Hub Cap',
+        details: 'A Hub Cap cage separates and holds the balls in place, ensuring smooth rotation and reducing friction.'
+      }
+    ];
+
+    function selectProduct(index, element){
+      const selectedProduct = productDetails[index];
+      const detailBox = document.getElementById('productDetail');
+      if(!selectedProduct || !detailBox) return;
+
+      detailBox.innerHTML = '<div class="product-detail-label">Selected Product</div>' +
+        '<h3>' + selectedProduct.name + '</h3>' +
+        '<p>' + selectedProduct.details + '</p>' +
+        '<div class="product-note">Click any product image to view details</div>';
+
+      document.querySelectorAll('.product-item').forEach(function(item){ item.classList.remove('active'); });
+      if(element) element.classList.add('active');
+    }
+
+    function toggleMenu(){ mobileMenu.classList.toggle('open'); }
+    function closeMenu(){ mobileMenu.classList.remove('open'); }
+
+    document.addEventListener('click', function(e){
+      if(mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && !hamburger.contains(e.target)){
+        closeMenu();
+      }
+    });
+
+    function revealEls(){
+      document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){
+        if(el.getBoundingClientRect().top < window.innerHeight * 0.92){
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', function(){
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+      revealEls();
+    });
+    window.addEventListener('load', revealEls);
+  </script>
+</body>
+</html>
